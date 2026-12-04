@@ -166,32 +166,6 @@ export default function LoginPage() {
                 : "Sign in"}
           </button>
         </form>
-
-        {!isSignup && (
-          <div className="mt-5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-slate-800">
-                Demo Account
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("operator@example.com");
-                  setPassword("ChangeMe123!");
-                }}
-                className="text-[#1677ff] font-medium hover:underline cursor-pointer"
-              >
-                Fill
-              </button>
-            </div>
-            <p>
-              Email: <code className="text-slate-900">operator@example.com</code>
-            </p>
-            <p>
-              Password: <code className="text-slate-900">ChangeMe123!</code>
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );
