@@ -25,6 +25,11 @@ async function apiRequest(path, options = {}) {
 }
 
 export const authApi = {
+  signup: (name, email, password) =>
+    apiRequest("/api/v1/auth/signup", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password }),
+    }),
   login: (email, password) =>
     apiRequest("/api/v1/auth/login", {
       method: "POST",
