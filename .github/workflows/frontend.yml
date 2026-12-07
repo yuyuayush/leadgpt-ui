@@ -118,17 +118,16 @@ jobs:
           AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
           AWS_REGION: ${{ vars.AWS_REGION }}
           ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
-          ECS_TASK_DEFINITION: ${{ vars.ECS_TASK_DEFINITION }}
         run: |
-          sed -i "s|<AWS_ACCOUNT_ID>|${AWS_ACCOUNT_ID}|g" "${ECS_TASK_DEFINITION}"
-          sed -i "s|<AWS_REGION>|${AWS_REGION}|g" "${ECS_TASK_DEFINITION}"
-          sed -i "s|<ECR_REPOSITORY>|${ECR_REPOSITORY}|g" "${ECS_TASK_DEFINITION}"
+          sed -i "s|<AWS_ACCOUNT_ID>|${AWS_ACCOUNT_ID}|g" task-definition.json
+          sed -i "s|<AWS_REGION>|${AWS_REGION}|g" task-definition.json
+          sed -i "s|<ECR_REPOSITORY>|${ECR_REPOSITORY}|g" task-definition.json
 
       - name: Render ECS Task Definition
         id: task-def
         uses: aws-actions/amazon-ecs-render-task-definition@v1
         with:
-          task-definition: ${{ vars.ECS_TASK_DEFINITION }}
+          task-definition: task-definition.json
           container-name: ${{ vars.CONTAINER_NAME }}
           image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
 
