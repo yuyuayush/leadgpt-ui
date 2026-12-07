@@ -60,7 +60,6 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/task-ui-new-ecr",
-          "awslogs-create-group": "true",
           "awslogs-region": "<AWS_REGION>",
           "awslogs-stream-prefix": "ecs"
         }
