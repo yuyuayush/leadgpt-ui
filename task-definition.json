@@ -10,7 +10,7 @@
   "taskRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskRole",
   "containerDefinitions": [
     {
-      "name": "frontend",
+      "name": "Main",
       "image": "<AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/<ECR_REPOSITORY>:latest",
       "essential": true,
       "portMappings": [
