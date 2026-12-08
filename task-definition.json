@@ -1,5 +1,5 @@
 {
-  "family": "task-ui-new-ecr",
+  "family": "task-ui-new-env-v1",
   "networkMode": "awsvpc",
   "requiresCompatibilities": [
     "FARGATE"
